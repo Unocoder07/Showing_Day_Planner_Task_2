@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1c1917;
+  --color-gold: #7a4e00;
+  --color-gold-bright: #c4a15a;
+  --color-paper: #e0e5ec;
+  --color-card: #e0e5ec;
+  --color-line: #c5ccd6;
+  --color-muted: #44403c;
+  --color-soft: #d5dbe3;
+  --color-bad: #991b1b;
+  --color-bad-bg: #f6e4e4;
+  --font-heading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --shadow-raise: 8px 8px 16px #b8c0cc, -8px -8px 16px #ffffff;
+  --shadow-raise-sm: 5px 5px 10px #b8c0cc, -5px -5px 10px #ffffff;
+  --shadow-press: inset 5px 5px 10px #b8c0cc, inset -5px -5px 10px #ffffff;
+}
+
+@layer components {
+  .neu {
+    border-radius: 16px;
+    background: var(--color-paper);
+    box-shadow: var(--shadow-raise);
+  }
+
+  .neu-inset {
+    border-radius: 14px;
+    background: var(--color-paper);
+    box-shadow: var(--shadow-press);
+  }
+
+  .field {
+    margin-top: 0.35rem;
+    display: block;
+    width: 100%;
+    min-height: 2.75rem;
+    border: 0;
+    border-radius: 14px;
+    background: var(--color-paper);
+    box-shadow: var(--shadow-press);
+    padding: 0.5rem 0.85rem;
+    font-size: 1rem;
+    color: var(--color-ink);
+    transition: box-shadow 150ms ease;
+  }
+
+  .btn-primary,
+  .btn-quiet {
+    display: inline-flex;
+    min-height: 2.75rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    border: 0;
+    border-radius: 14px;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    transition: box-shadow 150ms ease, background 150ms ease;
+  }
+
+  .btn-primary {
+    background: linear-gradient(145deg, #c9a15a, #8a5a00);
+    color: #fff;
+    box-shadow: 6px 6px 12px #b8c0cc, -4px -4px 10px #ffffff;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(145deg, #d4ae68, #7a4e00);
+  }
+
+  .btn-quiet {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-raise-sm);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    box-shadow: inset 4px 4px 8px #6b4500, inset -2px -2px 6px #d4b06a;
+  }
+
+  .btn-quiet:active:not(:disabled) {
+    box-shadow: var(--shadow-press);
+  }
+
+  .btn-primary:disabled,
+  .btn-quiet:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    box-shadow: none;
+  }
+
+  .neu-chip {
+    border: 0;
+    border-radius: 14px;
+    background: var(--color-paper);
+    box-shadow: var(--shadow-raise-sm);
+    transition: box-shadow 150ms ease;
+  }
+
+  .neu-chip[aria-pressed="true"] {
+    box-shadow: var(--shadow-press);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+button:active:not(:disabled) {
+  opacity: 1;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 20;
+  background: #fff;
+  padding: 0.5rem 0.75rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
